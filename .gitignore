@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.DS_Store
+*.swp
+.vscode/
+.idea/
+# generated PDFs from the .odt templates are committed on purpose; LibreOffice lock files are not
+.~lock.*#
+~$*
