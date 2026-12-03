@@ -34,6 +34,7 @@ before the 7-segment countdown reaches zero. Full rules: `docs/design.md` and
 | `sound.py` | `SoundManager` on pygame; silent if pygame, the speaker or a file is missing. |
 | `scoreboard.py` | `ScoreBoard`: `scores.json` next to the code, seeded with three demo entries, top 5. |
 | `mock_hardware.py` | Fakes for every component so the game runs on a laptop with the keyboard. |
+| `kit_check.py` | Screen-free hardware check for the Pi: prints every keypad, toggle, wire and button event, drives the LED and the 7-segment. Run it over SSH. |
 
 ## How a round works
 

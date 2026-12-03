@@ -40,6 +40,21 @@ should). If the second one fails, sound is simply off; install it with
   (6:00, 5 strikes). Breaker 2 up = Sysadmin (4:00, 3 strikes).
 - Speakers connected if you want sound.
 
+## 3b. No screen? Check the kit over SSH
+
+If the box screen stays blank, the hardware can still be proven without it. Put the Pi
+and the Mac on the same wifi (a phone hotspot is simplest), turn SSH on in the Pi's
+Preferences > Raspberry Pi Configuration > Interfaces, then from the Mac:
+
+```bash
+ssh pi@<pi-address>
+cd ~/FinalProjectCSC/src && python3 kit_check.py 90
+```
+
+It prints every keypad tap, toggle flip, wire pull and button press as you do them,
+cycles the LED red, green, blue, and counts the 7-segment display down. The summary at
+the end names anything it never saw. If this passes, only the screen is left to fix.
+
 ## 4. First run: the instructor's component test
 
 ```bash
