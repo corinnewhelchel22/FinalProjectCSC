@@ -16,9 +16,9 @@ before the 7-segment countdown reaches zero. Full rules: `docs/design.md` and
 | `src/` | All Python source (see the table below). `bomb-test.py` is the instructor's component test. |
 | `src/assets/` | Sound effects and the two conclusion images, plus the scripts that generate them. |
 | `tests/` | pytest suite: cipher, every mini-game, scoreboard, difficulty, and a full round on the mock kit. |
-| `manual/` | The player's playbook `manual.pdf` (and its `.docx`), the template, the instructor's reference manual, the Special Elite font, component images, the alphabet wheel and Morse figures. |
-| `write-up/` | The one-page final write-up `write-up.pdf` (and its `.docx`) plus the template. |
-| `docs/` | Project info sheet, worksheet, the team spec (`Bomb_Brainstorming.pdf`, `design.md`), the project map and team doc. |
+| `manual/` | The player's playbook `manual.pdf` (and its `.docx`), the instructor's template (`.odt` and PDF) and reference manual, the Special Elite font, component images, the alphabet wheel and Morse figures. |
+| `write-up/` | The one-page final write-up `write-up.pdf` (and its `.docx`) plus the instructor's template (`.odt` and PDF). |
+| `docs/` | Project info sheet, the worksheet, the team spec (`Bomb_Brainstorming.pdf`, `Spartan_Lockdown_Design_v2.pdf`, `design.md`), the project map, the kit test guide. Every Word file has a PDF twin so it opens on GitHub. |
 | `presentation/` | The slide deck as PDF, its source files, and the outline with the 5-minute demo script and speaker assignments. |
 | `tools/` | Scripts for the Pi: install or remove the desktop autostart entry. |
 
