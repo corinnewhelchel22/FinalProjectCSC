@@ -5,17 +5,18 @@
   "format": {"v": 1, "shared": ["project/deck.css"]},
   "title": "Spartan Lockdown Presentation",
   "cover": "cover",
-  "order": ["cover", "ladder", "challenges", "rules", "cipher", "team", "demo", "future", "lessons", "redesign", "close"],
+  "order": ["cover", "story", "ladder", "challenges", "rules", "cipher", "hardware", "team", "demo", "future", "lessons", "redesign", "close"],
   "sections": {
     "s1": {"description": "Spartan Lockdown, the hijacked UT campus server", "start": "cover"},
     "s2": {"description": "What makes our bomb different: the ladder, the four challenges, the time economy and the cipher", "start": "ladder"},
-    "s3": {"description": "How three people built one bomb", "start": "team"},
+    "s3": {"description": "The kit and how three people built one bomb", "start": "hardware"},
     "s4": {"description": "The live demo, five minutes in play order", "start": "demo"},
     "s5": {"description": "Future development, lessons learned and how we would redesign the project", "start": "future"},
     "s6": {"description": "Thank you and questions", "start": "close"}
   },
   "faces": {
-    "rubik": {"family": "Rubik", "href": "https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap"},
+    "space-grotesk": {"family": "Space Grotesk", "href": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap"},
+    "inter": {"family": "Inter", "href": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"},
     "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap"}
   },
   "designSystems": []

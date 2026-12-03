@@ -1,25 +1,22 @@
 <section id="cipher" data-transition="fade">
-<p class="eyebrow">What is different</p>
-<h2>A cipher we designed after Enigma</h2>
-<div class="two" style="align-items:flex-start">
-<div style="display:flex; flex-direction:column; gap:24px">
-<p>The root password is hashed with four rotor digits, one behind each breaker. Letter number <b>i</b> is shifted forward by its rotor digit plus <b>i</b>, so the same letter never scrambles the same way twice.</p>
-<p>The player decodes it by hand with the alphabet wheel in our playbook, finds the keyword in the passphrase table, and types the passphrase on the keypad.</p>
-<p>Rotors by position: 1 2 3 4 1 2. Shift back by rotor + position.</p>
-</div>
-<div class="term">
-<p class="bright">ROOT HASH: YZXYOR    rotors 6 0 3 2</p>
-<p class="dim">position 0, rotor 1 = 6</p>
+<svg aria-label="Decorative frame" style="position:absolute; left:0; top:0; width:1920px; height:1080px" viewBox="0 0 1920 1080" width="1920" height="1080"><rect x="48" y="48" width="1824" height="984" fill="none" stroke="#22303F" stroke-width="2"/><path d="M48 320 V48 H320" fill="none" stroke="#FF3B4A" stroke-width="4"/><path d="M1872 760 V1032 H1600" fill="none" stroke="#FF3B4A" stroke-width="4"/></svg>
+<p class="eyebrow">02 · What is different</p>
+<h2>A cipher designed after Enigma</h2>
+<div style="display:flex; gap:40px; align-items:center">
+<div class="col" style="flex:1; gap:22px">
+<p class="big">Four rotor digits, one behind each breaker.</p>
+<p>Letter <b>i</b> is shifted by its rotor digit plus <b>i</b>, so the same letter never scrambles the same way twice. The player decodes by hand with the alphabet wheel, finds the keyword in the passphrase table, and types the passphrase.</p>
+<div class="term" style="padding:28px 32px; gap:8px">
+<p class="bright">ROOT HASH: YZXYOR   rotors 6 0 3 2</p>
 <p>Y is 24.  24 − (6 + 0) = 18  →  S</p>
-<p class="dim">position 1, rotor 2 = 0</p>
 <p>Z is 25.  25 − (0 + 1) = 24  →  Y</p>
 <p class="dim">… four more letters …</p>
-<p class="bright">keyword SYSTEM → passphrase LEAVE</p>
-<p>root password: 5 3 2 8 3</p>
-<p class="dim">ROOT ACCESS GRANTED</p>
+<p class="bright">SYSTEM → LEAVE → 5 3 2 8 3</p>
 </div>
+</div>
+<div class="photo" style="flex:none; background:#F3F1EA; border-color:#22303F"><img src="/_blob/f90ff9fddef14dbbef489fc54abc32b7" alt="The alphabet wheel from the playbook: letters on the outer ring, their numbers on the inner ring" style="width:560px; height:560px; object-fit:contain; border-radius:10px"></div>
 </div>
 <p class="footer">Spartan Lockdown · CSC 102 · University of Tampa</p>
 <p class="pageno"></p>
-<aside>Corinne, about 25 seconds, then hand to Deng for the team slide. The instructor’s keypad phase uses a plain Caesar shift. Ours steps: every letter gets its own shift from a rotor digit plus its position, which is the Enigma idea from our brainstorm. The four digits are earned, one per breaker, so the cipher ties the whole ladder together. Point at the worked example: Y becomes S, Z becomes Y. Do not decode all six here; Taylor does one letter live in the demo.</aside>
+<aside>Corinne, 25 seconds. The instructor’s keypad phase uses a plain Caesar shift. Ours steps: every letter gets its own shift from a rotor digit plus its position, which is the Enigma idea from our brainstorm. The four digits are earned, one per breaker, so the cipher ties the whole ladder together. Point at the wheel: it is the page the player holds during the demo. Do not decode all six here; Taylor does one letter live.</aside>
 </section>
