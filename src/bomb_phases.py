@@ -40,11 +40,12 @@ BODY_LINES = 9
 class Lcd(Frame):
     def __init__(self, window):
         super().__init__(window, bg=TERMINAL_BG)
-        # fullscreen on the kit; a 7-inch-sized window on a laptop
+        # fullscreen on the kit (set after the window is mapped, which the Pi's
+        # desktop needs, as in the instructor's starter); a small window on a laptop
+        window.title("UT-SRV-01")
         if (RPi):
-            window.attributes("-fullscreen", True)
+            window.after(500, window.attributes, "-fullscreen", True)
         else:
-            window.title("UT-SRV-01")
             window.geometry("800x480+40+40")
         # we need to know about the timer (7-segment display) to be able to pause/unpause it
         self._timer = None
