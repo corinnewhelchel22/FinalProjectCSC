@@ -259,6 +259,17 @@ _mode = DIFFICULTY[MODE_NAME]
 COUNTDOWN = _mode["countdown"]
 NUM_STRIKES = _mode["strikes"]
 
+# ---- demo mode: a short round for the presentation --------------------------
+# BOMB_DEMO=1 starts with some challenges already cleared and their breakers
+# restored, on a 4:00 countdown, so a whole round fits a five-minute demo.
+# BOMB_DEMO_SKIP="1,2" (the default) names the challenges that start cleared.
+DEMO = os.environ.get("BOMB_DEMO") == "1"
+DEMO_SKIP = []
+if (DEMO):
+    DEMO_SKIP = [int(n) for n in os.environ.get("BOMB_DEMO_SKIP", "1,2").split(",") if n.strip().isdigit()]
+    COUNTDOWN = 240
+    MODE_NAME = MODE_NAME + " DEMO"
+
 # ---- the cipher step and the wires finale ---------------------------------
 # one rotor digit per breaker, revealed when that breaker is restored
 rotor_digits = [randint(0, 9) for _ in range(4)]
@@ -383,7 +394,7 @@ IMAGE_RECOVERED = os.path.join(ASSETS_DIR, "recovered.png")
 IMAGE_WIPED = os.path.join(ASSETS_DIR, "wiped.png")
 
 if (DEBUG):
-    print(f"Mode: {MODE_NAME} ({COUNTDOWN} s, {NUM_STRIKES} strikes)")
+    print(f"Mode: {MODE_NAME} ({COUNTDOWN} s, {NUM_STRIKES} strikes)" + (f", demo skips {DEMO_SKIP}" if DEMO else ""))
     print(f"Serial number: {serial}")
     print(f"Toggles target: {bin(toggles_target)[2:].zfill(4)}/{toggles_target}")
     print(f"Wires target: {bin(wires_target)[2:].zfill(5)}/{wires_target} -> pull {['ABCDE'[i] for i in wire_order]}")

@@ -19,7 +19,8 @@ before the 7-segment countdown reaches zero. Full rules: `docs/design.md` and
 | `manual/` | The player's playbook `manual.pdf` (and its `.docx`), the template, the instructor's reference manual, the Special Elite font, component images, the alphabet wheel and Morse figures. |
 | `write-up/` | The one-page final write-up `write-up.pdf` (and its `.docx`) plus the template. |
 | `docs/` | Project info sheet, worksheet, the team spec (`Bomb_Brainstorming.pdf`, `design.md`), the project map and team doc. |
-| `presentation/` | Slides and speaker notes for the final presentation. |
+| `presentation/` | The presentation outline with the 5-minute demo script; slides go here too. |
+| `tools/` | Scripts for the Pi: install or remove the desktop autostart entry. |
 
 ### Source files
 
@@ -33,6 +34,29 @@ before the 7-segment countdown reaches zero. Full rules: `docs/design.md` and
 | `sound.py` | `SoundManager` on pygame; silent if pygame, the speaker or a file is missing. |
 | `scoreboard.py` | `ScoreBoard`: `scores.json` next to the code, seeded with three demo entries, top 5. |
 | `mock_hardware.py` | Fakes for every component so the game runs on a laptop with the keyboard. |
+
+## How a round works
+
+```mermaid
+flowchart TD
+  Boot["Boot: serial number, rotor digits, breakers read for difficulty, then snapshotted"] --> Menu["Challenge menu (keypad 1-4)"]
+  Menu --> J["1 Spartan Jeopardy<br/>buzz with the button, answer 1-4"]
+  Menu --> M["2 Morse relay<br/>read the LED, type two digits"]
+  Menu --> W["3 Wordle<br/>five letters as keypad digits"]
+  Menu --> S["4 Simon<br/>repeat the LED colours"]
+  J & M & W & S -->|"cleared: +time"| Flip["Flip that breaker: rotor digit revealed"]
+  J & M & W & S -->|"mistake: -time"| Menu
+  Flip --> Menu
+  Menu -->|"breaker flipped early"| Trip["-45 s, flip it back"] --> Menu
+  Flip -->|"all four restored"| Hash["Root hash shown"]
+  Hash --> Pwd["Decode with the alphabet wheel, type the passphrase"]
+  Pwd -->|"wrong digit"| Strike["strike: clock speeds up"] --> Pwd
+  Pwd -->|"correct"| Wires["Reroute the uplinks in order"]
+  Wires -->|"wrong wire"| Strike2["strike, -20 s"] --> Wires
+  Wires -->|"three isolated"| Win["SERVER RECOVERED: initials, scoreboard"]
+  Strike & Strike2 -->|"no strikes left"| Lose["DATA WIPED"]
+  Boot -.->|"countdown reaches 0:00"| Lose
+```
 
 ## Running the bomb
 
@@ -66,12 +90,28 @@ Environment switches (all optional):
 | `BOMB_DEBUG=1` | print the mode, serial number, rotor digits, root hash, password and wire order at startup |
 | `BOMB_MODE=student|staff|sysadmin` | force a difficulty instead of reading the breakers |
 | `BOMB_SOUND=0` | no audio (the tests set this) |
+| `BOMB_DEMO=1` | demo mode for the presentation: challenges 1 and 2 start cleared with their breakers restored, 4:00 countdown; `BOMB_DEMO_SKIP=1,2,3` changes which ones |
 
 Playing: in the menu press 1-4 to open a challenge, `*` for a hint (costs time), `0` to go
 back. Jeopardy: press the button to buzz in, then the answer digit. Morse: watch the blue
 LED, type the two digits (1-9), then `#`; the button replays the code. Wordle: five digits
 then `#`. Simon: 1 red, 2 green, 3 blue. After winning, sign the scoreboard with three
 initials: tap a digit to cycle its letters, `#` keeps a letter, `*` erases.
+
+### Start by itself on the Pi
+
+For the event the box should be ready as soon as it is powered. On the Pi, once:
+
+```bash
+bash tools/install_autostart.sh
+```
+
+From the next boot the desktop launches `src/start_on_pi.sh`, which runs the game fullscreen.
+`bash tools/remove_autostart.sh` undoes it. To start the short presentation round by hand:
+
+```bash
+bash src/start_on_pi.sh demo
+```
 
 Tests (no hardware or GUI needed; the playthrough test plays a whole round on the mock kit):
 
@@ -100,7 +140,8 @@ cd src/assets && python3 make_sounds.py && python3 make_images.py
 - [ ] First run on the real kit (log bugs as GitHub issues)
 - [x] Playbook PDF (`manual/manual.pdf`, 13 pages, built from `manual/manual.docx`)
 - [x] Write-up PDF (`write-up/write-up.pdf`, one page)
-- [ ] Presentation (`presentation/`)
+- [x] Demo mode and Pi autostart
+- [ ] Presentation slides (`presentation/`, outline done)
 
 ## Deliverables
 

@@ -86,9 +86,10 @@ class Bomb:
         self.gui.setButton(self.button)
         # "flipped" means moved from where the switches are right now
         self.toggles.snapshot()
-        # challenges that are not built start with their breaker restored
+        # challenges that are not built, or skipped in demo mode, start with
+        # their breaker restored (and their rotor digit shown)
         for n in range(1, 5):
-            if (n in GAMES):
+            if (n in GAMES and n not in DEMO_SKIP):
                 self.games[n] = GAMES[n](self)
             else:
                 self.restored.add(n - 1)
@@ -480,7 +481,7 @@ class Bomb:
         lines = ["CHALLENGES                    press 1-4 to start"]
         for n in range(1, 5):
             if (n not in self.games):
-                status = "offline (breaker restored)"
+                status = "demo: cleared, breaker on" if n in DEMO_SKIP else "offline (breaker restored)"
             elif (n in self.cleared):
                 status = f"cleared -> flip breaker {n}"
             elif (self.games[n].won):

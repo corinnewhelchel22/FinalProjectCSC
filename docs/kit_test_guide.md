@@ -72,6 +72,11 @@ Keep that terminal visible on a second screen or phone photo. The game window go
 fullscreen. To quit a round early, press Ctrl+C in the launching terminal, or set
 `SHOW_BUTTONS = True` in `bomb_configs.py` for Pause and Quit buttons.
 
+For the presentation there is a short round: `BOMB_DEMO=1 python3 bomb.py` starts with
+Jeopardy and Morse already cleared and a 4:00 clock, so one challenge, the cipher and the
+wires fit in five minutes. `bash tools/install_autostart.sh` makes the game start by itself
+when the Pi boots; `bash tools/remove_autostart.sh` undoes it.
+
 ## 6. Defuse it, step by step
 
 The menu shows the four challenges. Press a number on the keypad to open one, `0` to go

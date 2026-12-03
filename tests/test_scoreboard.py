@@ -68,3 +68,24 @@ def test_difficulty_from_environment_and_toggles():
     assert _mode(toggles=[False, True, False, False])[0] == "SYSADMIN"
     assert _mode(toggles=[True, True, False, False])[0] == "SYSADMIN"
     assert _mode(toggles=[False, False, True, True])[0] == "STAFF"
+
+
+def test_demo_mode_starts_with_breakers_restored():
+    code = ("import bomb_configs as c, bomb as b\n"
+            "class G:\n"
+            "    def after(self, ms, fn, *a):\n"
+            "        if fn.__name__ != 'check': fn(*a)\n"
+            "    def __getattr__(self, name): return lambda *a, **k: None\n"
+            "x = b.Bomb(G()); x.start()\n"
+            "print(c.DEMO, c.COUNTDOWN, c.MODE_NAME.endswith('DEMO'), sorted(x.restored), sorted(x.games))\n"
+            "x.turn_off()")
+    env = dict(os.environ, BOMB_MOCK="1", BOMB_SOUND="0", BOMB_DEMO="1")
+    env.pop("BOMB_MODE", None)
+    out = subprocess.run([sys.executable, "-c", code], cwd=SRC, env=env, capture_output=True, text=True)
+    assert out.returncode == 0, out.stderr
+    assert out.stdout.strip() == "True 240 True [0, 1] [3, 4]"
+    # without the flag nothing is skipped
+    env["BOMB_DEMO"] = "0"
+    out = subprocess.run([sys.executable, "-c", code], cwd=SRC, env=env, capture_output=True, text=True)
+    assert out.returncode == 0, out.stderr
+    assert out.stdout.strip() == "False 300 False [] [1, 2, 3, 4]"
