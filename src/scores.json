@@ -1,0 +1,20 @@
+[
+  {
+    "initials": "UTS",
+    "time_left": 95,
+    "strikes_left": 2,
+    "mode": "STAFF"
+  },
+  {
+    "initials": "SPA",
+    "time_left": 61,
+    "strikes_left": 1,
+    "mode": "STAFF"
+  },
+  {
+    "initials": "RTN",
+    "time_left": 40,
+    "strikes_left": 3,
+    "mode": "STUDENT"
+  }
+]

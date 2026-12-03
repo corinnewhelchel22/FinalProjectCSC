@@ -3,6 +3,11 @@
 # Configuration file
 # Team: Taylor, Deng, Corinne
 #################################
+#
+# Spartan Lockdown: the hardware setup and the random targets are the
+# instructor's starter code, kept as shipped. Everything under
+# "GAME SETTINGS" is ours: the time economy, the challenge content, the
+# rotor digits for the cipher and the terminal wording.
 
 # constants
 DEBUG = False        # debug mode?
@@ -10,17 +15,27 @@ RPi = True           # is this running on the RPi?
 ANIMATE = True       # animate the LCD text?
 SHOW_BUTTONS = False # show the Pause and Quit buttons on the main LCD GUI?
 COUNTDOWN = 300      # the initial bomb countdown value (seconds)
-NUM_STRIKES = 5      # the total strikes allowed before the bomb "explodes"
+NUM_STRIKES = 4      # the total strikes allowed before the bomb "explodes"
 NUM_PHASES = 4       # the total number of initial active bomb phases
 
 # imports
+import os
 from random import randint, shuffle, choice
 from string import ascii_uppercase
+# BOMB_MOCK=1 in the environment forces laptop mode without editing this file
+if (os.environ.get("BOMB_MOCK") == "1"):
+    RPi = False
+if (os.environ.get("BOMB_DEBUG") == "1"):
+    DEBUG = True
+if (os.environ.get("BOMB_ANIMATE") == "0"):
+    ANIMATE = False
 if (RPi):
     import board
     from adafruit_ht16k33.segments import Seg7x4
     from digitalio import DigitalInOut, Direction, Pull
     from adafruit_matrixkeypad import Matrix_Keypad
+else:
+    from mock_hardware import MockKit
 
 #################################
 # setup the electronic components
@@ -83,6 +98,16 @@ if (RPi):
         # pins are input and pulled down
         pin.direction = Direction.INPUT
         pin.pull = Pull.DOWN
+
+# laptop development: the mock kit provides the same component objects
+if (not RPi):
+    mock_kit = MockKit()
+    component_7seg = mock_kit.seg
+    component_keypad = mock_kit.keypad
+    component_wires = mock_kit.wires
+    component_button_state = mock_kit.button_state
+    component_button_RGB = mock_kit.button_rgb
+    component_toggles = mock_kit.toggles
 
 ###########
 # functions
@@ -202,21 +227,180 @@ if (button_color == "G"):
 elif (button_color == "B"):
     button_target = [ n for n in serial if n.isdigit() ][-1]
 
+###############################
+# GAME SETTINGS (Spartan Lockdown)
+###############################
+from cipher import encrypt as rotor_encrypt
+
+# ---- difficulty, read from the breakers (toggles) at boot ------------------
+# Set the breakers BEFORE the program starts: breaker 1 up = Student (easy),
+# breaker 2 up = Sysadmin (hard), both down = Staff (normal). The positions
+# are then snapshotted, so "flipping" a breaker means moving it from here.
+# BOMB_MODE=student|staff|sysadmin in the environment overrides the switches.
+DIFFICULTY = {
+    "STUDENT":  dict(countdown=360, strikes=5, hint=15, wordle_guesses=6, simon_length=5, jeopardy_window=40, morse_numbers=2),
+    "STAFF":    dict(countdown=300, strikes=4, hint=30, wordle_guesses=6, simon_length=5, jeopardy_window=30, morse_numbers=2),
+    "SYSADMIN": dict(countdown=240, strikes=3, hint=30, wordle_guesses=4, simon_length=6, jeopardy_window=20, morse_numbers=3),
+}
+
+def read_mode():
+    forced = os.environ.get("BOMB_MODE", "").upper()
+    if (forced in DIFFICULTY):
+        return forced
+    up = [bool(pin.value) for pin in component_toggles]
+    if (up[1]):
+        return "SYSADMIN"
+    if (up[0]):
+        return "STUDENT"
+    return "STAFF"
+
+MODE_NAME = read_mode()
+_mode = DIFFICULTY[MODE_NAME]
+COUNTDOWN = _mode["countdown"]
+NUM_STRIKES = _mode["strikes"]
+
+# ---- the cipher step and the wires finale ---------------------------------
+# one rotor digit per breaker, revealed when that breaker is restored
+rotor_digits = [randint(0, 9) for _ in range(4)]
+# the root hash: the keyword encrypted with the rotor digits (see cipher.py)
+root_hash = rotor_encrypt(keyword, rotor_digits)
+
+# the three compromised uplinks as wire indexes 0..4 (A..E), from the serial letters
+wires_to_pull = [i for i in range(5) if (wires_target >> (4 - i)) & 1]
+# pull order: an even first rotor digit means alphabetical, odd means reverse
+wire_order = sorted(wires_to_pull, reverse=(rotor_digits[0] % 2 == 1))
+
+# ---- time economy (seconds) -------------------------------------------------
+TIME_HINT = _mode["hint"]  # pressing * on the keypad
+TIME_BREAKER_TRIPPED = 45  # flipping a breaker whose challenge is not cleared
+TIME_WRONG_WIRE = 20       # a wrong wire also costs a strike
+
+# ---- escalation ---------------------------------------------------------------
+ALERT_SECONDS = 60         # under this the terminal turns red and the 7-seg blinks
+TICK_SPEEDUP = 0.15        # each strike shortens the countdown tick by this much
+TICK_MIN = 0.55            # but never below this many real seconds per game second
+
+# the keypad letters, as printed on the kit's keys (no Q, no Z)
+KEYPAD_LETTERS = { 2: "ABC", 3: "DEF", 4: "GHI", 5: "JKL", 6: "MNO", 7: "PRS", 8: "TUV", 9: "WXY" }
+
+# ---- challenge 1: Spartan Jeopardy ----------------------------------------------
+# (clue, four answers, the number of the right one). Clues under 56 characters so
+# they fit the terminal; answers under 14. Add more freely.
+JEOPARDY_CLUES = [
+    ("UT's Spartan mascot has a name. What is it?", ["Leonidas", "Spartacus", "Achilles", "Maximus"], 2),
+    ("Plant Hall opened in 1891 as what?", ["A courthouse", "A train depot", "A hotel", "A hospital"], 3),
+    ("How many minarets top Plant Hall?", ["Four", "Five", "Six", "Eight"], 3),
+    ("Which river runs beside the UT campus?", ["Hillsborough", "Alafia", "Manatee", "Peace"], 1),
+    ("In what year was the University of Tampa founded?", ["1891", "1911", "1931", "1951"], 3),
+    ("Who built the Tampa Bay Hotel, now Plant Hall?", ["Henry Flagler", "Henry Plant", "Vicente Ybor", "John Sykes"], 2),
+    ("UT athletics compete in which NCAA division?", ["Division I", "Division II", "Division III", "NAIA"], 2),
+    ("UT's colours are black, gold and what?", ["Blue", "Green", "Red", "Purple"], 3),
+    ("What does the Python keyword def do?", ["Deletes", "Defines a function", "Defaults", "Debugs"], 2),
+    ("How many bits are in one byte?", ["4", "8", "16", "32"], 2),
+    ("The first index of a Python list is which number?", ["-1", "0", "1", "None"], 2),
+    ("The Raspberry Pi was created in which country?", ["USA", "Japan", "United Kingdom", "Germany"], 3),
+    ("GPIO stands for general purpose what?", ["Input/Output", "Internet Order", "Integer Op", "Index Offset"], 1),
+    ("Who is called the first computer programmer?", ["Alan Turing", "Ada Lovelace", "Grace Hopper", "Bill Gates"], 2),
+    ("The Enigma machine was used in WWII by which country?", ["Britain", "Germany", "Japan", "Italy"], 2),
+    ("Morse code is named after which inventor?", ["Samuel Morse", "Thomas Edison", "Nikola Tesla", "Marconi"], 1),
+    ("In Python, what does the % operator return?", ["A percent", "The remainder", "The power", "The average"], 2),
+    ("Binary 1010 equals which decimal number?", ["5", "8", "10", "12"], 3),
+    ("Who created the Python language?", ["Linus Torvalds", "Guido van Rossum", "Dennis Ritchie", "James Gosling"], 2),
+    ("HTTP status 404 means what?", ["OK", "Forbidden", "Not Found", "Server Error"], 3),
+    ("Boolean logic is named after whom?", ["George Boole", "Blaise Pascal", "Isaac Newton", "Charles Babbage"], 1),
+    ("What does RAM stand for?", ["Read All Memory", "Random Access Memory", "Rapid Array Mode", "Run And Make"], 2),
+    ("Which symbol starts a comment in Python?", ["//", "#", "--", "/*"], 2),
+    ("A 7-segment display draws a digit with how many bars?", ["5", "6", "7", "8"], 3),
+    ("What does CPU stand for?", ["Core Power Unit", "Central Processing Unit", "Code Parse Unit", "Chip Program Unit"], 2),
+    ("Which Python keyword loops over a list?", ["loop", "each", "for", "repeat"], 3),
+    ("What does len() return?", ["The last item", "The number of items", "The length in bytes", "A list"], 2),
+    ("Which Python type holds True or False?", ["int", "str", "bool", "bit"], 3),
+]
+JEOPARDY_TO_WIN = 3
+JEOPARDY_REWARD = 20
+JEOPARDY_WRONG = 15        # a wrong answer or a timed-out clue
+JEOPARDY_WINDOW = _mode["jeopardy_window"]  # seconds to buzz in and answer
+
+# ---- challenge 2: Morse relay ------------------------------------------------------
+MORSE_CODE = { "0": "-----", "1": ".----", "2": "..---", "3": "...--", "4": "....-",
+               "5": ".....", "6": "-....", "7": "--...", "8": "---..", "9": "----." }
+MORSE_DOT = 0.2            # seconds the LED is on for a dot
+MORSE_DASH = 0.6           # and for a dash
+MORSE_GAP = 0.2            # off time between the symbols of one digit
+MORSE_DIGIT_GAP = 0.8      # off time between two digits
+MORSE_LEAD_IN = 1.0        # pause before the first blink
+MORSE_COLOR = "B"          # the LED colour used for the blinks
+MORSE_TO_WIN = _mode["morse_numbers"]
+MORSE_REWARD = 20
+MORSE_WRONG = 15
+MORSE_REPLAY = 5           # pressing the button replays the code
+
+# ---- challenge 3: Wordle ----------------------------------------------------------
+# five-letter words with no Q or Z (they are not on the keypad)
+WORDLE_WORDS = [ "TAMPA", "PLANT", "SWORD", "ARMOR", "CODES", "BYTES", "LOGIC",
+                 "INPUT", "ARRAY", "STACK", "DEBUG", "LOOPS", "FLOAT", "CACHE",
+                 "CLASS", "PIXEL", "ROBOT", "MOUSE", "MACRO", "VIRUS", "PATCH",
+                 "PROXY", "TOKEN", "LOGIN", "ADMIN", "ROUTE", "PORTS", "SHELL",
+                 "BASIC", "DELTA", "SIGMA", "BRAVE", "CHESS", "CRANE", "EARTH",
+                 "FLAME", "GHOST", "HONEY", "JUMBO", "KNIFE", "LEMON", "MANGO",
+                 "NIGHT", "OCEAN", "PIANO", "RADIO", "SNAKE", "TIGER", "ULTRA",
+                 "VIVID", "WHALE", "YOUTH", "BOARD", "CABLE", "CLOCK", "DRIVE",
+                 "EMAIL", "FIELD", "GRAPH", "HOUSE", "INDEX", "LASER", "MODEM",
+                 "NOTES", "ORBIT", "PRINT", "RESET", "SOUND", "TABLE", "UNTIL",
+                 "VALUE", "WATCH", "SPEAR", "ARENA", "TORCH", "MEDAL", "BADGE",
+                 "VAULT" ]
+WORDLE_GUESSES = _mode["wordle_guesses"]
+WORDLE_REWARD = 30
+WORDLE_BONUS = 10          # extra when solved in 3 guesses or fewer
+WORDLE_WRONG = 5           # per wrong guess
+WORDLE_FAIL = 30           # out of guesses (a new word is drawn)
+WORDLE_HIT, WORDLE_NEAR, WORDLE_MISS = "#", "+", "."
+
+# ---- challenge 4: Simon ---------------------------------------------------------------
+# repeat the LED colour sequence on keys 1 (red) 2 (green) 3 (blue)
+SIMON_LENGTH = _mode["simon_length"]
+SIMON_REWARD = 25
+SIMON_WRONG = 10
+SIMON_ON = 0.5             # seconds each colour is lit
+SIMON_OFF = 0.25           # gap between colours
+
+# ---- hints, one line per challenge number ----------------------------------------
+HINTS = { 1: "Press the button to buzz in, then press the answer digit 1-4.",
+          2: "Two digits 1-9. Dot 0.2 s, dash 0.6 s. The playbook has the table.",
+          3: "Type a 5-letter word as keypad digits, then #.",
+          4: "1 = red, 2 = green, 3 = blue. Repeat the whole sequence each round." }
+
+# ---- scoreboard, sound and images -----------------------------------------------------
+_here = os.path.dirname(os.path.abspath(__file__))
+SCORES_FILE = os.path.join(_here, "scores.json")
+SCORES_SHOWN = 5
+ASSETS_DIR = os.path.join(_here, "assets")
+SOUNDS = { "click": "click.wav", "chime": "chime.wav", "clunk": "clunk.wav",
+           "buzzer": "buzzer.wav", "dot": "dot.wav", "dash": "dash.wav",
+           "heartbeat": "heartbeat.wav", "think": "think.wav", "buzz_in": "buzz_in.wav",
+           "granted": "granted.wav", "recovered": "recovered.wav", "wiped": "wiped.wav" }
+IMAGE_RECOVERED = os.path.join(ASSETS_DIR, "recovered.png")
+IMAGE_WIPED = os.path.join(ASSETS_DIR, "wiped.png")
+
 if (DEBUG):
+    print(f"Mode: {MODE_NAME} ({COUNTDOWN} s, {NUM_STRIKES} strikes)")
     print(f"Serial number: {serial}")
     print(f"Toggles target: {bin(toggles_target)[2:].zfill(4)}/{toggles_target}")
-    print(f"Wires target: {bin(wires_target)[2:].zfill(5)}/{wires_target}")
+    print(f"Wires target: {bin(wires_target)[2:].zfill(5)}/{wires_target} -> pull {['ABCDE'[i] for i in wire_order]}")
     print(f"Keypad target: {keypad_target}/{passphrase}/{keyword}/{cipher_keyword}(rot={rot})")
+    print(f"Rotors: {rotor_digits} -> root hash {root_hash}")
     print(f"Button target: {button_target}")
 
-# set the bomb's LCD bootup text
-boot_text = f"Booting...\n\x00\x00"\
+# set the bomb's LCD bootup text (the keyword is withheld until the breakers are restored)
+boot_text = f"Booting UT-SRV-01...\n\x00\x00"\
             f"*Kernel v3.1.4-159 loaded.\n"\
             f"Initializing subsystems...\n\x00"\
             f"*System model: 102BOMBv4.2\n"\
             f"*Serial number: {serial}\n"\
-            f"Encrypting keypad...\n\x00"\
-            f"*Keyword: {cipher_keyword}; key: {rot}\n"\
+            f"*Access level: {MODE_NAME}\n"\
+            f"!! RANSOMWARE DETECTED !!\n\x00"\
+            f"*Breakers 1-4 tripped. Uplinks compromised.\n"\
+            f"*Root access revoked. Wipe scheduled.\n"\
             f"*{' '.join(ascii_uppercase)}\n"\
             f"*{' '.join([str(n % 10) for n in range(26)])}\n"\
-            f"Rendering phases...\x00"
+            f"Prove you are a Spartan. Four challenges.\x00"

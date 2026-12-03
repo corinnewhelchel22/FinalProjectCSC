@@ -2,18 +2,37 @@
 
 **Team:** Taylor, Deng, Corinne
 
-A Raspberry Pi "bomb" that players defuse by solving four phases (keypad, jumper
-wires, pushbutton, toggle switches) before the 7-segment countdown reaches zero.
+**Spartan Lockdown.** Ransomware has hijacked the campus server UT-SRV-01 and started a
+wipe countdown. Players beat four challenges on the terminal, restore the four breakers
+(toggles) to reveal four rotor digits, decode the root hash with the four-rotor cipher,
+type the root password on the keypad, then reroute the uplinks (wires) in the right order
+before the 7-segment countdown reaches zero. Full rules: `docs/design.md` and
+`docs/Bomb_Brainstorming.pdf`.
 
 ## Repository layout
 
 | Folder | What goes here |
 |---|---|
-| `src/` | All Python source. `bomb.py` is the entry point; `bomb_configs.py` holds constants and wiring; `bomb_phases.py` holds the GUI and phase classes. `bomb-test.py` is the instructor's component test. |
-| `manual/` | The player manual: template, instructor's reference manual, font, component images. Final `manual.pdf` goes here. |
-| `write-up/` | The ~1 page final write-up. Final `write-up.pdf` goes here. |
-| `docs/` | Project info sheet, worksheet, `Bomb_Brainstorming.pdf` (the spec the team shares), `design.md` (same spec in markdown), `ideas.md` (brainstorm). |
+| `src/` | All Python source (see the table below). `bomb-test.py` is the instructor's component test. |
+| `src/assets/` | Sound effects and the two conclusion images, plus the scripts that generate them. |
+| `tests/` | pytest suite: cipher, every mini-game, scoreboard, difficulty, and a full round on the mock kit. |
+| `manual/` | The player's playbook `manual.pdf` (and its `.docx`), the template, the instructor's reference manual, the Special Elite font, component images, the alphabet wheel and Morse figures. |
+| `write-up/` | The one-page final write-up `write-up.pdf` (and its `.docx`) plus the template. |
+| `docs/` | Project info sheet, worksheet, the team spec (`Bomb_Brainstorming.pdf`, `design.md`), the project map and team doc. |
 | `presentation/` | Slides and speaker notes for the final presentation. |
+
+### Source files
+
+| File | What it does |
+|---|---|
+| `bomb.py` | Entry point. The `Bomb` class: game loop, states (menu, challenge, root, wires, initials), time economy, strikes, escalation, sound cues, scoreboard. |
+| `bomb_configs.py` | The instructor's hardware setup and serial/keyword generation, then our game settings: difficulty table, time economy, Jeopardy clue bank, Morse table, Wordle words, Simon, hints, asset paths. |
+| `bomb_phases.py` | The terminal GUI (`Lcd`) and the phase threads: `Timer` (add/remove time, speed), `Keypad` (key queue), `Toggles` (breakers), `Wires` (uplinks), `Button` (LED + presses). |
+| `minigames.py` | `MiniGame` base class and the four challenges: `Jeopardy`, `Morse`, `Wordle`, `Simon`. |
+| `cipher.py` | The four-rotor stepping cipher: encrypt, decrypt, worked example for the playbook. |
+| `sound.py` | `SoundManager` on pygame; silent if pygame, the speaker or a file is missing. |
+| `scoreboard.py` | `ScoreBoard`: `scores.json` next to the code, seeded with three demo entries, top 5. |
+| `mock_hardware.py` | Fakes for every component so the game runs on a laptop with the keyboard. |
 
 ## Running the bomb
 
@@ -24,26 +43,64 @@ cd src
 python3 bomb.py
 ```
 
-Useful switches at the top of `src/bomb_configs.py` while developing:
+Set the difficulty with the breakers **before** starting: both down = Staff (5:00, 4
+strikes), breaker 1 up = Student (6:00, 5 strikes, cheaper hints), breaker 2 up =
+Sysadmin (4:00, 3 strikes, Wordle in 4, Simon to 6). The positions are snapshotted at
+boot, so "flip a breaker" always means "move it from where it was".
 
-| Constant | Default | Set it to |
-|---|---|---|
-| `DEBUG` | `False` | `True` to print the serial number and every phase target at startup |
-| `RPi` | `True` | `False` to run the GUI on a laptop without the kit |
-| `ANIMATE` | `True` | `False` to skip the boot animation |
-| `SHOW_BUTTONS` | `False` | `True` to get Pause and Quit buttons on the GUI |
-| `COUNTDOWN` | `300` | a shorter countdown for quick tests |
+On a laptop, with the mock kit (a "KIT" window turns keyboard presses into hardware events:
+digits, `*` and `#` are the keypad, SPACE is the pushbutton, Z X C V are breakers 1-4,
+A S D F G pull and reinsert wires A-E):
+
+```bash
+cd src
+BOMB_MOCK=1 python3 bomb.py
+```
+
+Environment switches (all optional):
+
+| Variable | Effect |
+|---|---|
+| `BOMB_MOCK=1` | laptop mode: mock hardware instead of the Pi pins |
+| `BOMB_ANIMATE=0` | skip the boot text |
+| `BOMB_DEBUG=1` | print the mode, serial number, rotor digits, root hash, password and wire order at startup |
+| `BOMB_MODE=student|staff|sysadmin` | force a difficulty instead of reading the breakers |
+| `BOMB_SOUND=0` | no audio (the tests set this) |
+
+Playing: in the menu press 1-4 to open a challenge, `*` for a hint (costs time), `0` to go
+back. Jeopardy: press the button to buzz in, then the answer digit. Morse: watch the blue
+LED, type the two digits (1-9), then `#`; the button replays the code. Wordle: five digits
+then `#`. Simon: 1 red, 2 green, 3 blue. After winning, sign the scoreboard with three
+initials: tap a digit to cycle its letters, `#` keeps a letter, `*` erases.
+
+Tests (no hardware or GUI needed; the playthrough test plays a whole round on the mock kit):
+
+```bash
+python3 -m pytest tests/
+```
+
+Regenerating the assets (only needed if you change them):
+
+```bash
+cd src/assets && python3 make_sounds.py && python3 make_images.py
+```
 
 ## Status
 
-- [x] Timer, Keypad and Button phases (starter code)
-- [ ] Wires phase
-- [ ] Toggles phase
-- [x] Theme and design chosen: "Spartan Lockdown" — four mini-games unlock four breakers, Enigma-style cipher, wires finale (`docs/design.md` v2)
-- [ ] Sound and conclusion images
-- [ ] Manual PDF
-- [ ] Write-up PDF
-- [ ] Presentation
+- [x] Theme and design: "Spartan Lockdown" (`docs/design.md` v2)
+- [x] Mock kit for laptop development
+- [x] Phases: timer with add/remove time and speed, keypad queue, breakers, wires, button LED
+- [x] Four-rotor cipher with tests
+- [x] All four challenges: Spartan Jeopardy, Morse relay, Wordle, Simon
+- [x] Breakers and rotor reveal, root password, wires finale
+- [x] Escalation (faster clock per strike, red terminal and blinking 7-seg under 60 s, sudden death on the last strike)
+- [x] Difficulty select from the breakers at boot
+- [x] Sound effects (generated), heartbeat, scoreboard with initials entry, conclusion images
+- [x] 23 automated tests
+- [ ] First run on the real kit (log bugs as GitHub issues)
+- [x] Playbook PDF (`manual/manual.pdf`, 13 pages, built from `manual/manual.docx`)
+- [x] Write-up PDF (`write-up/write-up.pdf`, one page)
+- [ ] Presentation (`presentation/`)
 
 ## Deliverables
 
