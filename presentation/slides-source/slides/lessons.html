@@ -1,0 +1,12 @@
+<section id="lessons" data-transition="fade">
+<p class="eyebrow">Lessons learned</p>
+<h2>What the project taught us</h2>
+<div class="cards">
+<div class="card" style="--i:0"><p class="tag">About building</p><p>Inheritance and polymorphism stopped being textbook words when four games had to share one interface.</p><p>Threads and queues keep the hardware apart from the rules. A state machine keeps the rules in one place.</p><p>We met a real race condition: the timer thread could be checked before it started. Reading the code found it, not luck.</p><p>Tests that play a whole round without a kit changed how fast we could work.</p></div>
+<div class="card" style="--i:1"><p class="tag">The Science of Computing, applied</p><p>The cipher is modular arithmetic on an alphabet.</p><p>The serial number encodes the wires in binary.</p><p>The challenges are queues, dictionaries and lists in daily use.</p><p>The whole thing is decomposition: one problem cut into pieces three people could own.</p></div>
+<div class="card" style="--i:2"><p class="tag">For the next course</p><p>Read the starter code before changing it.</p><p>Keep hardware and logic apart so each can be tested alone.</p><p>Commit every day, in branches, so three people never break each other’s work.</p><p>Write the manual while you build, not after.</p></div>
+</div>
+<p class="footer">Spartan Lockdown · CSC 102 · University of Tampa</p>
+<p class="pageno"></p>
+<aside>Taylor, 60 seconds. Pick one line from each column and say it in your own words; do not read the slide. The strongest story is the race condition: the game could have ended at boot on a slow Pi, and a careful read of the timer class caught it before the kit ever did. Tie the middle column to the course explicitly, because the brief asks whether the project related to the Science of Computing curriculum.</aside>
+</section>

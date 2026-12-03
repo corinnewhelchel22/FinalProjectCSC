@@ -1,0 +1,25 @@
+<section id="cipher" data-transition="fade">
+<p class="eyebrow">What is different</p>
+<h2>A cipher we designed after Enigma</h2>
+<div class="two" style="align-items:flex-start">
+<div style="display:flex; flex-direction:column; gap:24px">
+<p>The root password is hashed with four rotor digits, one behind each breaker. Letter number <b>i</b> is shifted forward by its rotor digit plus <b>i</b>, so the same letter never scrambles the same way twice.</p>
+<p>The player decodes it by hand with the alphabet wheel in our playbook, finds the keyword in the passphrase table, and types the passphrase on the keypad.</p>
+<p>Rotors by position: 1 2 3 4 1 2. Shift back by rotor + position.</p>
+</div>
+<div class="term">
+<p class="bright">ROOT HASH: YZXYOR    rotors 6 0 3 2</p>
+<p class="dim">position 0, rotor 1 = 6</p>
+<p>Y is 24.  24 − (6 + 0) = 18  →  S</p>
+<p class="dim">position 1, rotor 2 = 0</p>
+<p>Z is 25.  25 − (0 + 1) = 24  →  Y</p>
+<p class="dim">… four more letters …</p>
+<p class="bright">keyword SYSTEM → passphrase LEAVE</p>
+<p>root password: 5 3 2 8 3</p>
+<p class="dim">ROOT ACCESS GRANTED</p>
+</div>
+</div>
+<p class="footer">Spartan Lockdown · CSC 102 · University of Tampa</p>
+<p class="pageno"></p>
+<aside>Corinne, about 25 seconds, then hand to Deng for the team slide. The instructor’s keypad phase uses a plain Caesar shift. Ours steps: every letter gets its own shift from a rotor digit plus its position, which is the Enigma idea from our brainstorm. The four digits are earned, one per breaker, so the cipher ties the whole ladder together. Point at the worked example: Y becomes S, Z becomes Y. Do not decode all six here; Taylor does one letter live in the demo.</aside>
+</section>

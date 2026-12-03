@@ -1,5 +1,9 @@
 # Spartan Lockdown: presentation outline
 
+The slide deck itself lives at https://claude.ai/artifact/2canzJgrTVTuJRSAEqNXa1 (eleven slides
+with speaker notes; Share > Export gives PDF or PowerPoint). Its source files are in
+`slides-source/` here so the deck is in the repo too. The outline below is the running order.
+
 Team: Taylor, Deng, Corinne. Final exam slot, 5 to 10 minutes, every member speaks.
 The brief's parts and their time: unique + team dynamics (2 min), future development (1 min),
 lessons learned (1 min), redesign for future students (1 min), demonstration (5 min).
