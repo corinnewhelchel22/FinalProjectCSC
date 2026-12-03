@@ -19,7 +19,7 @@ before the 7-segment countdown reaches zero. Full rules: `docs/design.md` and
 | `manual/` | The player's playbook `manual.pdf` (and its `.docx`), the template, the instructor's reference manual, the Special Elite font, component images, the alphabet wheel and Morse figures. |
 | `write-up/` | The one-page final write-up `write-up.pdf` (and its `.docx`) plus the template. |
 | `docs/` | Project info sheet, worksheet, the team spec (`Bomb_Brainstorming.pdf`, `design.md`), the project map and team doc. |
-| `presentation/` | The presentation outline with the 5-minute demo script; slides go here too. |
+| `presentation/` | The slide deck as PDF, its source files, and the outline with the 5-minute demo script and speaker assignments. |
 | `tools/` | Scripts for the Pi: install or remove the desktop autostart entry. |
 
 ### Source files
@@ -141,7 +141,7 @@ cd src/assets && python3 make_sounds.py && python3 make_images.py
 - [x] Playbook PDF (`manual/manual.pdf`, 13 pages, built from `manual/manual.docx`)
 - [x] Write-up PDF (`write-up/write-up.pdf`, one page)
 - [x] Demo mode and Pi autostart
-- [ ] Presentation slides (`presentation/`, outline done)
+- [x] Presentation slides (`presentation/Spartan_Lockdown_Presentation.pdf`, 13 slides, source in `presentation/slides-source/`)
 
 ## Deliverables
 

@@ -1,8 +1,8 @@
 # Spartan Lockdown: presentation outline
 
 The slide deck itself lives at https://claude.ai/artifact/2canzJgrTVTuJRSAEqNXa1 (thirteen slides
-with speaker notes, dark tech look, kit photos; Share > Export gives PDF or PowerPoint). Its source files are in
-`slides-source/` here so the deck is in the repo too. The outline below is the running order.
+with speaker notes, dark tech look, kit photos; Share > Export gives PDF or PowerPoint). The exported deck is `Spartan_Lockdown_Presentation.pdf` here, and its source files are in
+`slides-source/`. The outline below is the running order.
 
 Team: Taylor, Deng, Corinne. Final exam slot, 5 to 10 minutes, every member speaks.
 The brief's parts and their time: unique + team dynamics (2 min), future development (1 min),
