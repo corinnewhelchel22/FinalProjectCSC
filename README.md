@@ -138,7 +138,7 @@ cd src/assets && python3 make_sounds.py && python3 make_images.py
 - [x] Difficulty select from the breakers at boot
 - [x] Sound effects (generated), heartbeat, scoreboard with initials entry, conclusion images
 - [x] 23 automated tests
-- [ ] First run on the real kit (log bugs as GitHub issues)
+- [x] First run on the real kit (3 Dec 2026: every component passes, one fullscreen fix made)
 - [x] Playbook PDF (`manual/manual.pdf`, 13 pages, built from `manual/manual.docx`)
 - [x] Write-up PDF (`write-up/write-up.pdf`, one page)
 - [x] Demo mode and Pi autostart

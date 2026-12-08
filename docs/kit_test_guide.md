@@ -65,6 +65,13 @@ python3 bomb-test.py
 Press keys, flip toggles, pull wires, press the button, and watch the screen. This proves
 the wiring before our code is involved. Quit it when done.
 
+The toggles are the small metal switches **under** the red covers. Lifting a cover alone
+switches nothing; flip the switch beneath it and the cover's LED lights.
+
+First run, 3 Dec 2026: every component passed. The game opened in a window instead of
+fullscreen, fixed the same day. The box's own screen was dead that day; the 10.1-inch
+HDMI monitor from the kit works as the terminal with no code change.
+
 ## 5. Run the game with the answers printed
 
 ```bash
