@@ -41,7 +41,7 @@ Easy practice round, 6:00 and 5 strikes, whatever the breakers say:
 cd ~/Desktop/FinalProjectCSC/src && BOMB_MODE=student BOMB_DEBUG=1 python3 bomb.py
 ```
 
-To stop a round early: Alt+F4 on the game window, or Ctrl+C in the terminal.
+To stop a round early: press Escape (display and LED switch off), or Alt+F4, or Ctrl+C in the terminal.
 
 ## Test the hardware
 

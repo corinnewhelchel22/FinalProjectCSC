@@ -94,7 +94,7 @@ Environment switches (all optional):
 | `BOMB_DEMO=1` | demo mode for the presentation: challenges 1 and 2 start cleared with their breakers restored, 4:00 countdown; `BOMB_DEMO_SKIP=1,2,3` changes which ones |
 
 Playing: in the menu press 1-4 to open a challenge, `*` for a hint (costs time), `0` to go
-back. Jeopardy: press the button to buzz in, then the answer digit. Morse: watch the blue
+back. Escape on the keyboard quits the game at any point. Jeopardy: press the button to buzz in, then the answer digit. Morse: watch the blue
 LED, type the two digits (1-9), then `#`; the button replays the code. Wordle: five digits
 then `#`. Simon: 1 red, 2 green, 3 blue. After winning, sign the scoreboard with three
 initials: tap a digit to cycle its letters, `#` keeps a letter, `*` erases.

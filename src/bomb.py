@@ -536,6 +536,8 @@ if (__name__ == "__main__"):
         mock_kit.attach(window)
 
     bomb = Bomb(gui)
+    # Escape quits cleanly from anywhere: display and LED off, window closed
+    window.bind("<Escape>", lambda event: gui.quit())
 
     # "boot" the bomb
     gui.after(1000, bootup)
