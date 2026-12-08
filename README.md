@@ -18,8 +18,8 @@ before the 7-segment countdown reaches zero. Full rules: `docs/design.md` and
 | `tests/` | pytest suite: cipher, every mini-game, scoreboard, difficulty, and a full round on the mock kit. |
 | `manual/` | The player's playbook `manual.pdf` (and its `.docx`), the instructor's template (`.odt` and PDF) and reference manual, the Special Elite font, component images, the alphabet wheel and Morse figures. |
 | `write-up/` | The one-page final write-up `write-up.pdf` (and its `.docx`) plus the instructor's template (`.odt` and PDF). |
-| `docs/` | `PI_COMMANDS.md` (every command for the Pi, copy and paste), project info sheet, the worksheet, the team spec (`Bomb_Brainstorming.pdf`, `Spartan_Lockdown_Design_v2.pdf`, `design.md`), the project map, the kit test guide. Every Word file has a PDF twin so it opens on GitHub. |
-| `presentation/` | The slide deck as PDF, its source files, and the outline with the 5-minute demo script and speaker assignments. |
+| `docs/` | `game_runbook.md` (how the game runs and how to run it), `PI_COMMANDS.md` (every command for the Pi, copy and paste), project info sheet, the worksheet, the team spec (`Bomb_Brainstorming.pdf`, `Spartan_Lockdown_Design_v2.pdf`, `design.md`), the project map, the kit test guide. Every Word file has a PDF twin so it opens on GitHub. |
+| `presentation/` | The slide deck as PDF, its source files, the word-for-word `presentation_script.md`, and the outline with the demo running order. |
 | `tools/` | Scripts for the Pi: install or remove the desktop autostart entry. |
 
 ### Source files
