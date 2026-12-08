@@ -108,7 +108,8 @@ bash tools/install_autostart.sh
 ```
 
 From the next boot the desktop launches `src/start_on_pi.sh`, which runs the game fullscreen.
-`bash tools/remove_autostart.sh` undoes it. To start the short presentation round by hand:
+`bash tools/remove_autostart.sh` undoes it. For a desktop you double-click instead, `bash tools/install_desktop_icon.sh`
+puts two icons on the Pi's desktop, the full game and the demo round. To start the short presentation round by hand:
 
 ```bash
 bash src/start_on_pi.sh demo
