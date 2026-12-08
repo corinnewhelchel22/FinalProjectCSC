@@ -61,11 +61,20 @@ Remember: the toggles are the metal switches under the red covers.
 
 ## Sound
 
-Pick the HDMI output first: click the speaker icon at the top right of the screen.
-Then play one of the game's sounds:
+Sound goes over HDMI to the monitor's own speaker. Plug the monitor in BEFORE powering
+the Pi, or the HDMI audio output does not exist. Roll the wheel on the back of the monitor
+toward + for volume (press it once if rolling only changes brightness). Then play one of
+the game's sounds:
 
 ```bash
 aplay ~/Desktop/FinalProjectCSC/src/assets/chime.wav
+```
+
+Silent? Check the outputs; the HDMI one should be the starred sink. If it only shows
+"Dummy Output", reboot with the monitor connected.
+
+```bash
+wpctl status
 ```
 
 ## Start the game by itself at boot (demo day)
