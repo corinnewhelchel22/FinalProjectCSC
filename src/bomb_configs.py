@@ -389,7 +389,8 @@ ASSETS_DIR = os.path.join(_here, "assets")
 SOUNDS = { "click": "click.wav", "chime": "chime.wav", "clunk": "clunk.wav",
            "buzzer": "buzzer.wav", "dot": "dot.wav", "dash": "dash.wav",
            "heartbeat": "heartbeat.wav", "think": "think.wav", "buzz_in": "buzz_in.wav",
-           "granted": "granted.wav", "recovered": "recovered.wav", "wiped": "wiped.wav" }
+           "granted": "granted.wav", "recovered": "recovered.wav", "wiped": "wiped.wav",
+           "music": "music.wav" }
 IMAGE_RECOVERED = os.path.join(ASSETS_DIR, "recovered.png")
 IMAGE_WIPED = os.path.join(ASSETS_DIR, "wiped.png")
 

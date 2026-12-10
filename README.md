@@ -14,7 +14,7 @@ before the 7-segment countdown reaches zero. Full rules: `docs/design.md` and
 | Folder | What goes here |
 |---|---|
 | `src/` | All Python source (see the table below). `bomb-test.py` is the instructor's component test. |
-| `src/assets/` | Sound effects and the two conclusion images, plus the scripts that generate them. |
+| `src/assets/` | Sound effects, the background music loop and the two conclusion images, plus the scripts that generate them. |
 | `tests/` | pytest suite: cipher, every mini-game, scoreboard, difficulty, and a full round on the mock kit. |
 | `manual/` | The player's playbook `manual.pdf` (and its `.docx`), the instructor's template (`.odt` and PDF) and reference manual, the Special Elite font, component images, the alphabet wheel and Morse figures. |
 | `write-up/` | The one-page final write-up `write-up.pdf` (and its `.docx`) plus the instructor's template (`.odt` and PDF). |
@@ -91,6 +91,7 @@ Environment switches (all optional):
 | `BOMB_DEBUG=1` | print the mode, serial number, rotor digits, root hash, password and wire order at startup |
 | `BOMB_MODE=student|staff|sysadmin` | force a difficulty instead of reading the breakers |
 | `BOMB_SOUND=0` | no audio (the tests set this) |
+| `BOMB_MUSIC=0` | sound effects but no background music |
 | `BOMB_DEMO=1` | demo mode for the presentation: challenges 1 and 2 start cleared with their breakers restored, 4:00 countdown; `BOMB_DEMO_SKIP=1,2,3` changes which ones |
 
 Playing: in the menu press 1-4 to open a challenge, `*` for a hint (costs time), `0` to go
@@ -137,7 +138,7 @@ cd src/assets && python3 make_sounds.py && python3 make_images.py
 - [x] Breakers and rotor reveal, root password, wires finale
 - [x] Escalation (faster clock per strike, red terminal and blinking 7-seg under 60 s, sudden death on the last strike)
 - [x] Difficulty select from the breakers at boot
-- [x] Sound effects (generated), heartbeat, scoreboard with initials entry, conclusion images
+- [x] Sound effects (generated), background music loop, heartbeat, scoreboard with initials entry, conclusion images
 - [x] 23 automated tests
 - [x] First run on the real kit (3 Dec 2026: every component passes, one fullscreen fix made)
 - [x] Playbook PDF (`manual/manual.pdf`, 13 pages, built from `manual/manual.docx`)

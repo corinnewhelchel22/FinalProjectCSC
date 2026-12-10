@@ -96,6 +96,7 @@ class Bomb:
         self.footer = "Pick a challenge. * = hint (costs time)"
         for thread in (self.timer, self.keypad, self.toggles, self.wires, self.button):
             thread.start()
+        self.sound.music(True)
         self.gui.after(TICK_MS, self.check)
 
     # ---- the context the mini-games use -----------------------------------
@@ -118,6 +119,13 @@ class Bomb:
 
     def stop_sound(self, name):
         self.sound.stop(name)
+
+    # the music steps aside for a challenge that needs the speaker to itself
+    def music_pause(self, paused):
+        self.sound.music_pause(paused)
+
+    def music_duck(self, ducked):
+        self.sound.music_duck(ducked)
 
     # ---- the game loop -------------------------------------------------------
     def check(self):
@@ -351,6 +359,7 @@ class Bomb:
         self.leave_challenge()
         self.footer = headline
         self.final_time = self.timer.seconds
+        self.sound.music(False)
         self.sound.stop_all()
         if (success):
             # the keypad stays alive for the initials

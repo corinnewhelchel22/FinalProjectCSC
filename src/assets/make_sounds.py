@@ -83,6 +83,64 @@ def main():
         for f in notes:
             think += tone(f, 0.125, 0.25, release=0.03)
     save("think.wav", think)
+    # the background music: a 19 s loop, original, built to join itself seamlessly
+    save("music.wav", music())
+
+
+# A tension loop in A minor at 100 bpm: a bass drone under the chord progression
+# Am F C G (two bars each), a soft chord pad, and a pulsing eighth-note arpeggio
+# that climbs through the chord. Every voice ends exactly at the loop boundary
+# with no tail, so pygame can repeat it without a click.
+def music():
+    bpm = 100
+    beat = 60 / bpm
+    bar = 4 * beat
+    bars = 8
+    total = int(RATE * bar * bars)
+    out = [0.0] * total
+    # (root, chord tones) by bar pair; frequencies in Hz
+    A, C, E, F, G, B, D = 110.0, 130.81, 164.81, 174.61, 196.0, 123.47, 146.83
+    progression = [(A / 2, [A, C, E]), (F / 2, [F, A, C]), (C / 2, [C, E, G]), (G / 2, [G, B, D])]
+
+    def add(start_s, length_s, freq, volume, shape="sine", attack=0.01, release=0.05, detune=0.0):
+        start = int(start_s * RATE)
+        n = int(length_s * RATE)
+        for i in range(n):
+            if (start + i >= total):
+                break
+            t = i / RATE
+            if (shape == "saw"):
+                ph = (freq * t) % 1.0
+                v = 2 * ph - 1
+            elif (shape == "tri"):
+                ph = (freq * t) % 1.0
+                v = 4 * abs(ph - 0.5) - 1
+            else:
+                v = math.sin(2 * math.pi * freq * t)
+                if (detune):
+                    v = 0.5 * (v + math.sin(2 * math.pi * freq * (1 + detune) * t))
+            env = min(1.0, t / attack if attack else 1.0, (length_s - t) / release if release else 1.0)
+            out[start + i] += v * volume * max(0.0, env)
+
+    for pair, (root, chord) in enumerate(progression):
+        t0 = pair * 2 * bar
+        # bass drone: root and its octave, slow attack, held for two bars
+        add(t0, 2 * bar, root, 0.16, "sine", attack=0.3, release=0.3)
+        add(t0, 2 * bar, root * 2, 0.05, "tri", attack=0.3, release=0.3)
+        # chord pad: three detuned sines, quiet
+        for f in chord:
+            add(t0, 2 * bar, f, 0.035, "sine", attack=0.8, release=0.6, detune=0.004)
+        # arpeggio: eighth notes climbing the chord across two octaves
+        steps = chord + [f * 2 for f in chord] + [chord[2] * 2, chord[1] * 2]
+        for k in range(16):
+            f = steps[k % len(steps)]
+            add(t0 + k * beat / 2, beat / 2, f, 0.07, "tri", attack=0.004, release=0.09)
+        # a low pulse on beats 1 and 3, the "heartbeat" of the server room
+        for b in (0, 2, 4, 6):
+            add(t0 + b * beat, 0.12, root / 2, 0.22, "sine", attack=0.003, release=0.08)
+    # soft clip and normalise
+    peak = max(abs(v) for v in out) or 1.0
+    return [max(-1.0, min(1.0, v / peak * 0.8)) for v in out]
 
 
 if (__name__ == "__main__"):

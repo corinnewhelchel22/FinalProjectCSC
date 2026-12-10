@@ -57,6 +57,12 @@ class FakeCtx:
     def stop_sound(self, name):
         self.loops.discard(name)
 
+    def music_pause(self, paused):
+        self.music = "paused" if paused else "playing"
+
+    def music_duck(self, ducked):
+        self.music = "ducked" if ducked else "playing"
+
 
 def _run_until(game, phase, limit=2000):
     for _ in range(limit):
@@ -257,3 +263,17 @@ if __name__ == "__main__":
         if name.startswith("test_"):
             fn()
             print("ok ", name)
+
+
+def test_music_steps_aside_for_morse_and_jeopardy():
+    ctx = FakeCtx()
+    m = Morse(ctx)
+    m.start()
+    assert ctx.music == "paused"
+    m.stop()
+    assert ctx.music == "playing"
+    j = Jeopardy(ctx)
+    j.start()
+    assert ctx.music == "ducked"
+    j.stop()
+    assert ctx.music == "playing"

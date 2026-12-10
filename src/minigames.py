@@ -20,6 +20,7 @@
 #
 #   ctx.add_time(seconds, why)   ctx.remove_time(seconds, why)   ctx.set_led(color)
 #   ctx.play(sound)              ctx.loop(sound)                  ctx.stop_sound(sound)
+#   ctx.music_pause(paused)      ctx.music_duck(ducked)
 
 from random import choice, randint, shuffle
 from time import monotonic
@@ -116,11 +117,13 @@ class Jeopardy(MiniGame):
     def start(self):
         if (self.won):
             return
+        self.ctx.music_duck(True)
         self._next_clue()
 
     def stop(self):
         self.phase = "idle"
         self.ctx.stop_sound("think")
+        self.ctx.music_duck(False)
         self.ctx.set_led(None)
 
     def _next_clue(self):
@@ -206,12 +209,14 @@ class Morse(MiniGame):
     def start(self):
         if (self.won):
             return
+        self.ctx.music_pause(True)
         if (self.number_text is None):
             self._new_number()
         self._begin_blink()
 
     def stop(self):
         self.phase = "idle"
+        self.ctx.music_pause(False)
         self.ctx.set_led(None)
 
     def _new_number(self):
