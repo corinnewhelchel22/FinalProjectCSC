@@ -70,7 +70,13 @@ the game's sounds:
 aplay ~/Desktop/FinalProjectCSC/src/assets/chime.wav
 ```
 
-Silent? Check the outputs; the HDMI one should be the starred sink. If it only shows
+Silent? Run the one-command check and send a photo of its output:
+
+```bash
+bash ~/Desktop/FinalProjectCSC/tools/sound_check.sh
+```
+
+It tests the Pi's outputs, system sound, pygame and the volume, and names the fix. Or check the outputs by hand; the HDMI one should be the starred sink. If it only shows
 "Dummy Output", reboot with the monitor connected.
 
 ```bash

@@ -18,6 +18,7 @@
 #     BOMB_MOCK=1 python3 bomb.py
 
 # import the configs
+import sys
 from bomb_configs import *
 # import the phases
 from bomb_phases import *
@@ -65,6 +66,8 @@ class Bomb:
         self._led_next = 0.0
         self._led_on = False
         self.sound = SoundManager()
+        # one line on the terminal says whether audio is working and, if not, why
+        print(f"sound: {self.sound.reason}", file=sys.stderr)
         # the scoreboard and the initials entry at the end
         self.board = ScoreBoard(SCORES_FILE)
         self.initials = ""

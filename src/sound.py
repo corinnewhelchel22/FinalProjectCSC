@@ -36,11 +36,34 @@ class SoundManager:
         self._beat_next = 0.0
         self._music = None
         self._music_on = os.environ.get("BOMB_MUSIC") != "0"
+        self.reason = "off"
         if (not enabled or os.environ.get("BOMB_SOUND") == "0"):
+            self.reason = "disabled (BOMB_SOUND=0)"
             return
         try:
             import pygame
-            pygame.mixer.init(frequency=22050, size=-16, channels=1, buffer=512)
+        except Exception as e:
+            self.reason = f"pygame is not installed ({e}); on the Pi: sudo apt install python3-pygame"
+            return
+        # SDL picks an audio driver on its own; on a Pi with PipeWire that choice
+        # sometimes fails, so try the usual drivers in turn before giving up.
+        drivers = [os.environ.get("SDL_AUDIODRIVER")] if os.environ.get("SDL_AUDIODRIVER") \
+                  else [None, "pulseaudio", "pipewire", "alsa"]
+        errors = []
+        for driver in drivers:
+            try:
+                if (driver):
+                    os.environ["SDL_AUDIODRIVER"] = driver
+                pygame.mixer.quit()
+                pygame.mixer.init(frequency=22050, size=-16, channels=1, buffer=512)
+                self.reason = f"ok (driver {driver or 'default'})"
+                break
+            except Exception as e:
+                errors.append(f"{driver or 'default'}: {e}")
+        else:
+            self.reason = "no audio device: " + "; ".join(errors)
+            return
+        try:
             pygame.mixer.set_num_channels(8)
             for name, file in SOUNDS.items():
                 path = os.path.join(ASSETS_DIR, file)
@@ -48,8 +71,10 @@ class SoundManager:
                     self._sounds[name] = pygame.mixer.Sound(path)
             self._ok = bool(self._sounds)
             self._music = pygame.mixer.Channel(MUSIC_CHANNEL)
-        except Exception:
-            # no pygame, no audio device, or a bad file: stay silent
+            if (not self._ok):
+                self.reason = f"no .wav files found in {ASSETS_DIR}; run assets/make_sounds.py"
+        except Exception as e:
+            self.reason = f"sound files failed to load: {e}"
             self._ok = False
 
     @property
