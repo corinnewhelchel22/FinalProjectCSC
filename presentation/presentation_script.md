@@ -18,7 +18,7 @@ quick-reference page.
 
 ## Slide 1, cover. Deng, 15 seconds
 
-Good morning. We are Taylor, Corinne and Deng, and this is Spartan Lockdown.
+Good afternoon. We are Taylor, Corinne and Deng, and this is Spartan Lockdown.
 
 Ransomware has taken over UT-SRV-01, the campus server that runs the grades database,
 the housing portal, the meal plan and the wifi. It has tripped the power breakers, cut the
@@ -132,7 +132,7 @@ three laptops. So we wrote a small file that pretends to be the hardware: keyboa
 stand in for the keypad, the toggles, the wires and the button, and the game cannot tell
 the difference. Everyone could work at home.
 
-Then the tests. Twenty-four automated tests, including one that plays a whole round from
+Then the tests. Twenty-five automated tests, including one that plays a whole round from
 boot to "server recovered" on the mock kit. Every rule change was checked in seconds, not
 in class.
 
