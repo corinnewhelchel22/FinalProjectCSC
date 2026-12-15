@@ -18,23 +18,23 @@ quick-reference page.
 
 ## Slide 1, cover. Deng, 15 seconds
 
-Good afternoon. We are Taylor, Corinne and Deng, and this is Spartan Lockdown.
+Good afternoon. We are Taylor, Corinne and Deng, and this is Spartan Lockdown, our
+Defuse the Bomb project.
 
-Ransomware has taken over UT-SRV-01, the campus server that runs the grades database,
-the housing portal, the meal plan and the wifi. It has tripped the power breakers, cut the
-network uplinks, revoked root access and scheduled a wipe. You are the only Spartan in the
-server room, and you have five minutes.
+The campus server has been hijacked, and you have five minutes to take it back.
 
 ## Slide 2, the story. Deng, 20 seconds
 
-This is the boot text the player actually sees on the box.
+This is the boot text the player sees on the box. UT-SRV-01 is the server that runs the
+grades, housing, meal plans and wifi, and ransomware has taken it.
 
-The instructor's bomb is four puzzles on four components, in any order. Ours is a story
-with stakes. Every component you were given plays a part in the same plot: the toggles
-are power breakers, the wires are network uplinks, the keypad is the root login, and the
-7-segment display is the countdown to the wipe.
+It has tripped the four power breakers. The network uplinks are cut and root access is
+revoked. A wipe is scheduled, and the 7-segment display is the countdown.
 
-Corinne will take you up the ladder.
+You are the only Spartan in the server room, and the maintenance terminal is the only
+thing still talking to you. Prove you are a Spartan.
+
+Corinne will show you how the box turns that story into a game.
 
 ## Slide 3, the ladder. Corinne, 40 seconds
 
