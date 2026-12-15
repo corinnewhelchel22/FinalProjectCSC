@@ -11,18 +11,26 @@ lessons learned (1 min), redesign for future students (1 min), demonstration (5 
 Slides are a prop, not the point. Thirteen slides, big type, one idea each, photos of the real kit. The demo is live on
 the kit in demo mode (`bash src/start_on_pi.sh demo`), with the playbook open beside it.
 
-## Running order (9 to 10 minutes)
+## Running order (speaker order agreed 12 December)
+
+The script's timings add up to 11:55; the brief's limit is 10 minutes. Treat each time as a
+ceiling and shave, especially on slides 2 to 7.
 
 | # | Slide | Who | Time |
 |---|---|---|---|
-| 1 | Title: Spartan Lockdown. The hijacked UT campus server | Deng | 0:15 |
-| 2 | What is different: a ladder, not four phases | Corinne | 1:00 |
-| 3 | How we worked: three lanes, one repo, tests before the kit | Corinne | 1:00 |
-| 4 | Live demo | all three, in play order | 5:00 |
-| 5 | Future development | Deng | 1:00 |
-| 6 | Lessons learned | Taylor | 1:00 |
-| 7 | How we would redesign the project | Taylor | 0:45 |
-| 8 | Thank you, questions | Deng | 0:15 |
+| 1 | Cover: Spartan Lockdown, the hijacked UT campus server | Deng | 0:15 |
+| 2 | The story: UT-SRV-01 is down | Deng | 0:20 |
+| 3 | The ladder: four phases became one | Corinne | 0:40 |
+| 4 | Four mini-games, one per breaker | Corinne | 0:30 |
+| 5 | Time is the currency | Taylor | 0:25 |
+| 6 | A cipher designed after Enigma | Taylor | 0:25 |
+| 7 | What is in the box | Deng | 0:20 |
+| 8 | How we worked: three lanes, one repo, tests before the kit | Deng | 1:00 |
+| 9 | Live demo | Corinne opens; Corinne, Deng, Taylor drive in play order | 5:00 |
+| 10 | Future development | Corinne | 1:00 |
+| 11 | Lessons learned | Taylor | 1:00 |
+| 12 | How we would redesign the project | Taylor | 0:45 |
+| 13 | Thank you, questions | Deng | 0:15 |
 
 ## Slide content
 
@@ -69,7 +77,7 @@ Morse already cleared, 4:00 on the clock. Keep the playbook open at the quick re
 4. All (0:30): SERVER RECOVERED. Enter initials on the keypad, show the scoreboard.
 If anything fails: Retry restarts a fresh round in ten seconds. Keep talking while it boots.
 
-### 5. Future development (Deng)
+### 5. Future development (Corinne)
 - A fifth challenge is one new file: the MiniGame base class does the rest.
 - A clue editor so an instructor can load trivia from a spreadsheet.
 - Scoreboard on a web page over the Pi's wifi; two kits head to head on one clock.

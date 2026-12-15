@@ -1,9 +1,14 @@
 # Spartan Lockdown: presentation script
 
 Word for word, slide by slide. Read it aloud twice to make it yours, then stop reading
-and say it. Total about nine and a half minutes, inside the five to ten the brief asks for.
+and say it. The timings below add up to 11 minutes 55 seconds; the brief's limit is ten,
+so each speaker should treat their numbers as a ceiling and shave where they can.
 Every member speaks. The deck is in this folder as a PDF and live at the link in
-outline.md; speaker notes on each slide say the same things in shorter form.
+outline.md.
+
+Speaker order, agreed at the team meeting on 12 December: Deng slides 1 and 2, Corinne 3
+and 4, Taylor 5 and 6, Deng 7 and 8, Corinne 9 and 10, Taylor 11 and 12, Deng 13. The demo
+on slide 9 is driven by all three in the order given there.
 
 Before the talk: the box is on, the game is running in demo mode with the menu showing,
 the printed answer key for this boot is taped under the lid, the playbook is open at the
@@ -20,9 +25,7 @@ the housing portal, the meal plan and the wifi. It has tripped the power breaker
 network uplinks, revoked root access and scheduled a wipe. You are the only Spartan in the
 server room, and you have five minutes.
 
-Corinne will tell you what makes our bomb different.
-
-## Slide 2, the story. Corinne, 20 seconds
+## Slide 2, the story. Deng, 20 seconds
 
 This is the boot text the player actually sees on the box.
 
@@ -30,6 +33,8 @@ The instructor's bomb is four puzzles on four components, in any order. Ours is 
 with stakes. Every component you were given plays a part in the same plot: the toggles
 are power breakers, the wires are network uplinks, the keypad is the root login, and the
 7-segment display is the countdown to the wipe.
+
+Corinne will take you up the ladder.
 
 ## Slide 3, the ladder. Corinne, 40 seconds
 
@@ -71,7 +76,9 @@ the keypad.
 Every clue in Jeopardy is about this university, so you will recognise the questions in
 the demo.
 
-## Slide 5, time is the currency. Corinne, 25 seconds
+Taylor has the rules that hold it together.
+
+## Slide 5, time is the currency. Taylor, 25 seconds
 
 Time is the currency. Clearing a challenge pays up to forty seconds. A wrong answer inside
 one costs five to fifteen. Flipping a breaker too early costs forty-five.
@@ -84,7 +91,7 @@ And one more thing the toggles do: at boot, their positions choose the difficult
 down is Staff, five minutes and four strikes. Breaker one up is Student, six minutes and
 five. Breaker two up is Sysadmin, four minutes and three.
 
-## Slide 6, the cipher. Corinne, 25 seconds
+## Slide 6, the cipher. Taylor, 25 seconds
 
 The instructor's keypad phase uses a Caesar shift, every letter moved by the same amount.
 Ours is a stepping cipher we designed after Enigma.
@@ -95,11 +102,11 @@ ones you earned from the breakers, which is what ties the whole ladder together.
 
 The player decodes it by hand with this alphabet wheel from our playbook. Look at the
 example: Y is twenty-four, minus rotor six, minus position zero, is eighteen, which is S.
-Taylor will decode one letter live in the demo.
+I will decode one letter live in the demo.
 
-Deng will show you how we built it.
+Deng will show you the box and how we built it.
 
-## Slide 7, the kit. Corinne, 20 seconds
+## Slide 7, the kit. Deng, 20 seconds
 
 One slide on the box itself, because we changed no wiring at all. Every pin is the
 instructor's. The computer is the Raspberry Pi 400, the keyboard. A forty-pin ribbon runs
@@ -109,7 +116,7 @@ mean, not where they are plugged in.
 
 ## Slide 8, how we worked. Deng, 60 seconds
 
-Three people, one program. We split it into three lanes with one owner each.
+Three people, one program. Our goal was one story in which every part of the box matters. We split it into three lanes with one owner each.
 
 Corinne owned the hardware layer and the kit: the phase threads that watch each
 component, and every run on the real Pi, with bugs logged as GitHub issues.
@@ -135,11 +142,12 @@ fullscreen, because the Pi's desktop needs that flag set after the window exists
 fixed it, and only the real kit could have shown it. We also spent a minute lifting the
 red covers before realising the toggles are the metal switches underneath.
 
-Now the demo. Corinne starts.
+Now the demo. Corinne, over to you.
 
-## Slide 9, live demo. All three, 5 minutes
+## Slide 9, live demo. Corinne's slide, all three drive, 5 minutes
 
-This slide stays up. The running order is on it; the box is the show.
+This slide stays up. The running order is on it; the box is the show. Corinne opens and
+narrates the hand-offs; each person drives their own part.
 
 **Corinne, one minute.** Point at the box: the breakers, the button, the five uplinks,
 the countdown. The game is in demo mode, so Jeopardy and Morse are already cleared and
@@ -164,9 +172,9 @@ on purpose: strike, minus twenty, reinsert it. Then the three in the right order
 style. The scoreboard shows the rank. If anything breaks at any point, press Retry and
 keep talking; a new bomb boots in about ten seconds.
 
-Deng picks up the slides.
+Corinne stays on for the next slide.
 
-## Slide 10, future development. Deng, 60 seconds
+## Slide 10, future development. Corinne, 60 seconds
 
 If we had another term.
 
@@ -219,6 +227,8 @@ difficulty switch.
 
 And a class leaderboard on demo day, so the competitive part of the grade is something
 the room can see.
+
+Deng closes.
 
 ## Slide 13, close. Deng, 15 seconds
 
