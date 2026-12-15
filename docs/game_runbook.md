@@ -30,7 +30,7 @@ Nothing in the wiring was changed from the instructor's kit.
 4. Mouse into a USB socket, if you want one. Not needed to play.
 5. Last, the USB-C power into the keyboard. Wait about thirty seconds for the desktop.
 
-The screen must be connected before the Pi gets power, or there is no HDMI sound.
+The screen must be on before the Pi gets power, or there is no HDMI sound. Power the monitor from a wall charger rather than the Pi's USB socket if you can, so it is fully on first; if it must run off the Pi, reboot once after the desktop appears.
 
 ## 3. Starting the game
 
@@ -160,7 +160,7 @@ its own. `BOMB_MUSIC=0` before the start command keeps the effects and drops the
 | Toggle flips do nothing | only the red cover moved | flip the metal switch under the cover |
 | Game in a small window | old code | `cd ~/Desktop/FinalProjectCSC && git pull` |
 | Mode says SYSADMIN or STUDENT unexpectedly | a toggle was up at boot | all toggles down, restart |
-| No sound | HDMI audio not present | monitor connected before boot; reboot |
+| No sound (check shows only Dummy Output) | the Pi booted before the monitor was fully on, so it never saw the speaker | power the monitor from a wall charger, not the Pi's USB; monitor on first, then the Pi; or `sudo reboot` once the screen is up |
 | Need to stop a round | | Escape |
 | Game crashed | | Retry on the end screen, or restart from the icon |
 

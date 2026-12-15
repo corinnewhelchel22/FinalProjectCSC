@@ -61,8 +61,9 @@ Remember: the toggles are the metal switches under the red covers.
 
 ## Sound
 
-Sound goes over HDMI to the monitor's own speaker. Plug the monitor in BEFORE powering
-the Pi, or the HDMI audio output does not exist. Roll the wheel on the back of the monitor
+Sound goes over HDMI to the monitor's own speaker. The monitor must be fully ON before the
+Pi boots, or the HDMI audio output does not exist (the check shows only Dummy Output). Power
+the monitor from a wall charger if you can; otherwise `sudo reboot` once the desktop is up. Roll the wheel on the back of the monitor
 toward + for volume (press it once if rolling only changes brightness). Then play one of
 the game's sounds:
 
