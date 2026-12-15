@@ -38,71 +38,70 @@ Corinne will show you how the box turns that story into a game.
 
 ## Slide 3, the ladder. Corinne, 40 seconds
 
-Here is the shape of a round. Same hardware, one ladder, and every step unlocks the next.
+The instructor's bomb is four separate phases, in any order. Ours uses the same keypad,
+button, toggles, wires and display, but four phases became one ladder, and every step
+unlocks the next.
 
-Step one, clear a challenge. There are four mini-games on the terminal, and winning one
-adds time to the clock.
+Step one, clear a challenge. Four mini-games on the terminal, and a win adds time to the
+clock.
 
-Step two, flip its breaker. Each challenge owns one toggle. Flip it only after the
-challenge is cleared, and the terminal reveals one rotor digit. Flip it early and you lose
-forty-five seconds and the keypad ignores you until you flip it back.
+Step two, flip its breaker. One toggle per challenge. Flip it after the challenge is
+cleared and a rotor digit appears on the terminal.
 
-Step three, decode the root hash. With all four breakers restored, the terminal shows a
-scrambled password and the four rotor digits you earned.
+Step three, decode the hash. Four rotor digits and the alphabet wheel.
 
-Step four, type the root password on the keypad.
+Step four, type the password. The passphrase table, then the digits on the keypad.
 
-Step five, reroute the uplinks: pull three wires, in the right order. Server recovered.
+Step five, reroute the uplinks. Three wires, in the right order. Server recovered.
 
-You cannot skip a step. That is the difference: the parts stop being a checklist and
-become a plot.
+You cannot skip a step. The parts stop being a checklist and become a plot.
 
 ## Slide 4, the four mini-games. Corinne, 30 seconds
 
-The four challenges, one per breaker.
+Four mini-games, one per breaker, and each one uses a different part of the box.
 
-Spartan Jeopardy: a clue about UT or about computing, four answers. The pushbutton is your
-buzzer. Press it, then press the answer digit. Three right clears it.
+Spartan Jeopardy, on the button. A clue about UT or about computing, four answers. Press
+the button to buzz in, then the digit. Three right clears it.
 
-Morse relay: the button's LED blinks a two-digit number in Morse. You read it with the
-table in our playbook and type it.
+Morse relay, on the LED. It blinks a two-digit number in Morse. Read it with the table in
+the playbook, type it, press hash.
 
-Wordle: a five-letter word typed as phone digits, with marks for right spot, wrong spot
-and not in word.
+Wordle, on the keypad. A five-letter word typed as phone digits, with marks for right
+spot, wrong spot and not in the word. Six guesses.
 
-And Simon: the LED shows a colour sequence that grows every round, and you repeat it on
-the keypad.
+And Simon, on the LED and the keypad. A colour sequence that grows every round. Repeat
+it: one is red, two is green, three is blue. Five rounds.
 
-Every clue in Jeopardy is about this university, so you will recognise the questions in
-the demo.
-
-Taylor has the rules that hold it together.
+Each one pays seconds for a win and costs seconds for a mistake, and Taylor has those
+numbers.
 
 ## Slide 5, time is the currency. Taylor, 25 seconds
 
-Time is the currency. Clearing a challenge pays up to forty seconds. A wrong answer inside
-one costs five to fifteen. Flipping a breaker too early costs forty-five.
+Time is the currency. A challenge cleared pays up to forty seconds. A mistake inside one
+costs five to fifteen. Flipping a breaker before its challenge is cleared costs
+forty-five.
 
-Strikes are saved for the two physical steps at the end, a wrong password digit or a wrong
-wire. Each strike makes the clock run faster and starts a heartbeat. Under a minute the
-terminal turns red. The last strike is sudden death.
+Strikes are saved for the two physical steps: a wrong password digit or a wrong wire.
+With each strike the clock speeds up and a heartbeat starts, and the last strike is
+sudden death.
 
-And one more thing the toggles do: at boot, their positions choose the difficulty. Both
-down is Staff, five minutes and four strikes. Breaker one up is Student, six minutes and
-five. Breaker two up is Sysadmin, four minutes and three.
+The breaker positions at boot pick the mode. Staff is five minutes and four strikes.
+Student is six minutes and five. Sysadmin is four minutes and three.
 
 ## Slide 6, the cipher. Taylor, 25 seconds
 
-The instructor's keypad phase uses a Caesar shift, every letter moved by the same amount.
-Ours is a stepping cipher we designed after Enigma.
+The password is protected by a cipher we designed after Enigma. There are four rotor
+digits, one behind each breaker. Letter i is shifted by its rotor digit plus i, so the
+same letter never scrambles the same way twice.
 
-Each letter of the root hash is shifted by a rotor digit plus its own position in the
-word, so the same letter never scrambles the same way twice. The four rotor digits are the
-ones you earned from the breakers, which is what ties the whole ladder together.
+Look at the example. The root hash is YZXYOR and the rotors are six, zero, three, two.
+Y is twenty-four. Twenty-four minus six plus zero is eighteen, which is S. Z is
+twenty-five, minus zero plus one is twenty-four, which is Y. Four more letters and the
+keyword is SYSTEM. The passphrase table turns SYSTEM into LEAVE, and LEAVE on the keypad
+is five, three, two, eight, three.
 
-The player decodes it by hand with this alphabet wheel from our playbook. Look at the
-example: Y is twenty-four, minus rotor six, minus position zero, is eighteen, which is S.
-I will decode one letter live in the demo.
+The player does that by hand with the alphabet wheel in the playbook. I will decode one
+letter live in the demo.
 
 Deng will show you the box and how we built it.
 
@@ -232,8 +231,9 @@ Deng closes.
 
 ## Slide 13, close. Deng, 15 seconds
 
-The box and the playbook are on the table. Five minutes, four challenges, one server.
-Come and defuse it. Thank you, and we are happy to take questions.
+UT-SRV-01 is back online. The box and the playbook are on the table: five minutes, four
+challenges, one server. Come and defuse it. The code is on GitHub at the link on the
+screen. Thank you, and we are happy to take questions.
 
 ---
 
