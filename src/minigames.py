@@ -307,10 +307,11 @@ class Wordle(MiniGame):
         super().__init__(ctx)
         self.guesses = []
         self.entry = ""
-        self._new_word()
+        self._new_word(first=True)
 
-    def _new_word(self):
-        self.word = choice(WORDLE_WORDS)
+    def _new_word(self, first=False):
+        # the first word is fixed at boot (and printed by BOMB_DEBUG=1); later ones are random
+        self.word = WORDLE_FIRST if first else choice(WORDLE_WORDS)
         self.target = to_digits(self.word)
         self.guesses = []
         self.entry = ""

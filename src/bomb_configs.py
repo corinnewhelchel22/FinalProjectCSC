@@ -361,6 +361,7 @@ WORDLE_WORDS = [ "TAMPA", "PLANT", "SWORD", "ARMOR", "CODES", "BYTES", "LOGIC",
                  "VALUE", "WATCH", "SPEAR", "ARENA", "TORCH", "MEDAL", "BADGE",
                  "VAULT" ]
 WORDLE_GUESSES = _mode["wordle_guesses"]
+WORDLE_FIRST = choice(WORDLE_WORDS)   # the first word of the round, chosen at boot so the debug key can print it
 WORDLE_REWARD = 30
 WORDLE_BONUS = 10          # extra when solved in 3 guesses or fewer
 WORDLE_WRONG = 5           # per wrong guess
@@ -402,6 +403,7 @@ if (DEBUG):
     print(f"Keypad target: {keypad_target}/{passphrase}/{keyword}/{cipher_keyword}(rot={rot})")
     print(f"Rotors: {rotor_digits} -> root hash {root_hash}")
     print(f"Button target: {button_target}")
+    print(f"Wordle first word: {WORDLE_FIRST}/{''.join(str('22233344455566677778889999'[ord(c)-65]) for c in WORDLE_FIRST)}")
 
 # set the bomb's LCD bootup text (the keyword is withheld until the breakers are restored)
 boot_text = f"Booting UT-SRV-01...\n\x00\x00"\
