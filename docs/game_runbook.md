@@ -123,7 +123,8 @@ Rotors: [2, 3, 0, 9] -> root hash UCUFKU
 
 - `Keypad target` first number = the root password to type.
 - `pull [...]` = the three wires; rotor 1 even means that order, odd means reversed.
-- Wordle words and Simon colours are not printed; play them normally.
+- `Wordle first word` = the first Wordle word and its keypad digits (later words are random).
+- Simon colours are not printed; play them normally.
 
 For the demo, photograph or copy these lines and tape them under the lid.
 

@@ -67,7 +67,7 @@ Morse already cleared, 4:00 on the clock. Keep the playbook open at the quick re
    breaker 1 to show a rotor digit appear. Flip breaker 4 early to show the trip and the
    45-second penalty, then flip it back.
 2. Deng (2:00): press 3, Wordle. Guess once with a wrong word to show the marks, then the
-   right word (read it off the BOMB_DEBUG printout taped under the lid). Flip breaker 3.
+   right word (the BOMB_DEBUG printout, taped under the lid, lists the first Wordle word and its digits). Flip breaker 3.
    Press 4, Simon: two rounds, then let the audience call the colours for one round. Flip
    breaker 4: the root hash appears.
 3. Taylor (1:30): the cipher. Hold up the alphabet wheel page. Decode the first letter out loud
